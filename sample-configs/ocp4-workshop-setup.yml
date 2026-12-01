@@ -143,6 +143,16 @@
       - t_bmc_node8:             "{{ lookup('env','BMC_NODE8') }}"
       - t_bmc_node9:             "{{ lookup('env','BMC_NODE9') }}"
 
+      - t_bmc_reset_node1:             "{{ lookup('env','BMC_RESET_NODE1') }}"
+      - t_bmc_reset_node2:             "{{ lookup('env','BMC_RESET_NODE2') }}"
+      - t_bmc_reset_node3:             "{{ lookup('env','BMC_RESET_NODE3') }}"
+      - t_bmc_reset_node4:             "{{ lookup('env','BMC_RESET_NODE4') }}"
+      - t_bmc_reset_node5:             "{{ lookup('env','BMC_RESET_NODE5') }}"
+      - t_bmc_reset_node6:             "{{ lookup('env','BMC_RESET_NODE6') }}"
+      - t_bmc_reset_node7:             "{{ lookup('env','BMC_RESET_NODE7') }}"
+      - t_bmc_reset_node8:             "{{ lookup('env','BMC_RESET_NODE8') }}"
+      - t_bmc_reset_node9:             "{{ lookup('env','BMC_RESET_NODE9') }}"
+
       - t_bmc_uid_default:       "{{ lookup('env','BMC_UID_DEFAULT') }}"
       - t_bmc_uid_node1:         "{{ lookup('env','BMC_UID_NODE1') }}"
       - t_bmc_uid_node2:         "{{ lookup('env','BMC_UID_NODE2') }}"

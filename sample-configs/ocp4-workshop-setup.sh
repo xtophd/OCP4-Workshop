@@ -35,7 +35,7 @@ export CLUSTER_PROVISIONER="ai-vmedia"
 export CLUSTER_LOADBALANCER_IP=""
 export CLUSTER_NAME=""
 export CLUSTER_API_IP=""
-export CLUSTER_VERSION="4.20"
+export CLUSTER_VERSION="4.22"
 export CLUSTER_STRAPLESS="False"
 export CLUSTER_CIDR="10.128.0.0/14"
 export CLUSTER_CIDR_HOSTPREFIX="23"
@@ -332,9 +332,10 @@ cluster_menu () {
            SAVED_PROMPT="$PS3"
            PS3="Set Version [${CLUSTER_VERSION}]:"
 
-           select choice in "4.22" "4.21" "4.20" "4.19" "4.18" "4.17" "4.16" "4.15" "4.14" "4.13" "4.12" "4.11" "4.10" "4.9" "4.8" "4.7" "4.6" "4.5" "4.4" "4.3" "4.2" "CANCEL"
+           select choice in "5.0" "4.22" "4.21" "4.20" "4.19" "4.18" "4.17" "4.16" "4.15" "4.14" "4.13" "4.12" "4.11" "4.10" "4.9" "4.8" "4.7" "4.6" "4.5" "4.4" "4.3" "4.2" "CANCEL"
            do
               case "$choice" in
+                "5.0"  | \
                 "4.22" | \
                 "4.21" | \
                 "4.20" | \

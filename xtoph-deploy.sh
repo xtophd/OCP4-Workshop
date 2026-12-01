@@ -15,6 +15,18 @@ if [[ ! -e "${myInventory}" || ! -e "./xtoph-deploy.yml" ]] ; then
 fi
 
 ##
+## Preserve the output log in ./log/ansible-YYMMDD-HHMMSS.log
+##
+
+if [[ ! -d ./log ]]; then 
+  mkdir ./log
+fi
+
+TIMESTAMP=`date '+%y%m%d-%H%M%S'`
+
+export ANSIBLE_LOG_PATH="./log/ansible-${TIMESTAMP}.log"
+
+##
 ##
 ##
 

@@ -87,6 +87,20 @@ all:
 
       projectname:          "{{ lookup('env','PROJECT_NAME')         }}"
 
+      ##
+      ##    NOTE: 
+      ##        if provisioner == ai-*
+      ##          if topology == sno 
+      ##            OCP LB & API have same ADDR as SNO node
+      ##          else 
+      ##            OCP LB & API point to unique IPs as defined in setup config
+      ##          fi
+      ##        else 
+      ##          # provisioner == upi-*
+      ##          OCP LB & API point to haproxy on bastion (my design choice for the lab, not a mandate)
+      ##        fi
+      ##
+
       ocp_clustername:      "{{ lookup('env','CLUSTER_NAME')         }}"
       ocp_cluster_fqdn:     "{{ lookup('env','CLUSTER_NAME')         }}.{{ lookup('env','NETWORK_SUBDOMAIN') }}"
       ocp_version:          "{{ lookup('env','CLUSTER_VERSION')      }}"
@@ -103,12 +117,6 @@ all:
       ocp_strapless:        False
 {%   if t_cluster_topology == "sno" %}
 
-      ##
-      ##    NOTE: 
-      ##        Topology == sno, therefore OCP LB & API 
-      ##        have same ADDR as SNO node
-      ##
-
 {%     for index in range(1,9) %}
 {%       if  lookup('env','HGROUP_NODE' ~ index) == "mySNO" %}
       ocp_vip_cluster:      "{{ lookup('env','ADDR_NODE' ~ index) }}"
@@ -116,15 +124,19 @@ all:
 {%       endif %}
 {%     endfor %}
 {%   else %}
-      ocp_vip_cluster:      "{{ lookup('env','CLUSTER_LOADBALANCER_IP')                }}"
-      ocp_vip_api:          "{{ lookup('env','CLUSTER_API_IP')                         }}"
+      ocp_vip_cluster:      "{{ lookup('env','CLUSTER_LOADBALANCER_IP') }}"
+      ocp_vip_api:          "{{ lookup('env','CLUSTER_API_IP') }}"
 {%   endif %}
 
 {% else %}
       ocp_provisioner:      "{{ lookup('env','CLUSTER_PROVISIONER')|default('upi-pxe') }}"
-      ocp_strapless:        {{  lookup('env','CLUSTER_STRAPLESS')                      }}
-      ocp_vip_cluster:      "{{ lookup('env','CLUSTER_LOADBALANCER_IP')                }}"
-      ocp_vip_api:          "{{ lookup('env','CLUSTER_API_IP')                         }}"
+      ocp_strapless:        {{  lookup('env','CLUSTER_STRAPLESS') }}
+{%   for index in range(1,9) %}
+{%     if  lookup('env','HGROUP_NODE' ~ index) == "myBastion" %}
+      ocp_vip_cluster:      "{{ lookup('env','ADDR_NODE' ~ index) }}"
+      ocp_vip_api:          "{{ lookup('env','ADDR_NODE' ~ index) }}"
+{%     endif %}
+{%   endfor %}
 {% endif %}
       ocp_skip_shutdown:    True
 
@@ -320,6 +332,7 @@ myDeployhost:
 {%         endif %}
 {%         if lookup('env','BMC_NODE' ~ index)|length     %}
       bmc_fqdn:        "{{ lookup('env','BMC_NODE' ~ index)     }}"
+      bmc_reset:       {{ lookup('env','BMC_RESET_NODE' ~ index) |default(False)    }}
 {%         endif %}
 {%       endif %}
 {%     endif %}
@@ -405,6 +418,7 @@ myBootstrap:
 
 {%         if lookup('env',"BMC_NODE" ~ index)|length %}
       bmc_fqdn:        "{{ lookup('env',"BMC_NODE" ~ index) }}"
+      bmc_reset:       {{ lookup('env','BMC_RESET_NODE' ~ index) |default(False)    }}
   {%       endif %}
 {%       endif %}
 
@@ -467,6 +481,7 @@ myMasters:
 
 {%         if lookup('env',"BMC_NODE" ~ index)|length %}
       bmc_fqdn:        "{{ lookup('env',"BMC_NODE" ~ index) }}"
+      bmc_reset:       {{ lookup('env','BMC_RESET_NODE' ~ index) |default(False)    }}
   {%       endif %}
 {%       endif %}
 
@@ -527,6 +542,7 @@ myWorkers:
 
 {%         if lookup('env',"BMC_NODE" ~ index)|length %}
       bmc_fqdn:        "{{ lookup('env',"BMC_NODE" ~ index) }}"
+      bmc_reset:       {{ lookup('env','BMC_RESET_NODE' ~ index) |default(False)    }}
   {%       endif %}
 {%       endif %}
 
@@ -586,6 +602,7 @@ mySNO:
 
 {%         if lookup('env',"BMC_NODE" ~ index)|length %}
       bmc_fqdn:        "{{ lookup('env',"BMC_NODE" ~ index) }}"
+      bmc_reset:       {{ lookup('env','BMC_RESET_NODE' ~ index) |default(False)    }}
 {%         endif %}
 {%       endif %}
 
